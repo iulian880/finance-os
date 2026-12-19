@@ -41,6 +41,12 @@ An offline Windows planner for finance professionals. Organize deadlines, plan t
 
 </details>
 
+## When an undo would overwrite newer work
+
+Suppose you remove a “Month end” tag from two tasks. Before you undo, another process edits one of them. Finance OS checks the whole batch and refuses the undo. The new edit survives and neither task gets a partial rollback.
+
+[Read the regression test](tests/FinanceOS.Data.Tests/TaskServiceTests.cs) · [Windows build and test runs](https://github.com/iulian880/finance-os/actions/workflows/windows.yml)
+
 ## Run from source
 
 Use Windows 10 (1809 or later) or Windows 11 with the .NET 10 SDK. [global.json](global.json) specifies 10.0.403 with `latestFeature` roll-forward. From the repository root in PowerShell, run
@@ -72,7 +78,7 @@ Run [the release script](build/release.ps1) with `./build/release.ps1`. It write
 | `-win-x64.zip` | Single executable that extracts native libraries at startup. |
 | `-win-x64-native.zip` | Keeps native libraries beside the executable for machines that restrict loading DLLs from `%TEMP%`. Extract the entire archive together. |
 
-Keep the executable in a stable location so Windows can find it for scheduled notifications. The feedback link in Settings uses a placeholder address in this source tree.
+Keep the executable in a stable location so Windows can find it for scheduled notifications. The feedback link in Settings opens an email draft to the author. Review the draft and leave out workplace data.
 
 ## Engineering notes
 

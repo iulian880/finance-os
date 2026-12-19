@@ -14,8 +14,7 @@ public static class AppInfo
 
     public const string AuthorRole = "App Author";
 
-    // TODO: set a real contact address before distributing a build. Placeholder in the public repository.
-    public const string ContactEmail = "contact@example.com";
+    public const string ContactEmail = "petcuiulian@icloud.com";
 
     public static string Version { get; } =
         typeof(AppInfo).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";

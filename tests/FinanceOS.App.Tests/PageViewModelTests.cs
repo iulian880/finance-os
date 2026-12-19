@@ -176,13 +176,13 @@ public sealed class PageViewModelTests : IDisposable
 
         Assert.Equal("Petcu Iulian", settings.Author);
         Assert.Equal("App Author", settings.AuthorRole);
-        Assert.Equal("contact@example.com", settings.ContactEmail);
+        Assert.Equal("petcuiulian@icloud.com", settings.ContactEmail);
 
         settings.SendFeedbackCommand.Execute(null);
 
         var uri = Assert.Single(launcher.Opened);
         Assert.Equal("mailto", uri.Scheme);
-        Assert.StartsWith("mailto:contact@example.com?subject=", uri.OriginalString);
+        Assert.StartsWith("mailto:petcuiulian@icloud.com?subject=", uri.OriginalString);
         var query = Uri.UnescapeDataString(uri.Query);
         Assert.Contains($"Finance OS {settings.Version}", query);
         Assert.Contains("Windows:", query);

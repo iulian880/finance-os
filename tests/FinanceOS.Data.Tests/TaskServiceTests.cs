@@ -462,6 +462,24 @@ public sealed class TaskServiceTests : IDisposable
     }
 
     [Fact]
+    public void Undo_of_a_tag_removal_rejects_the_entire_batch_after_a_newer_edit()
+    {
+        var tag = Tasks.GetOrCreateTag("Month end");
+        var first = Tasks.Create(new TaskDraft("Check totals") { Tags = [tag.Id] });
+        var second = Tasks.Create(new TaskDraft("Review invoices") { Tags = [tag.Id] });
+        Tasks.DeleteTaxonomy(TaxonomyKind.Tag, tag.Id);
+
+        var current = _f.Store.GetTask(second.Id)!;
+        _f.Store.Commit(new ChangeSet([new TaskWrite(current, current with { Title = "Reviewed" })], []));
+
+        Assert.Throws<UndoConflictException>(() => Tasks.Undo());
+        Assert.Empty(Tasks.Get(first.Id)!.Tags);
+        Assert.Empty(Tasks.Get(second.Id)!.Tags);
+        Assert.Equal("Reviewed", Tasks.Get(second.Id)!.Title);
+        Assert.Empty(Tasks.Taxonomy(TaxonomyKind.Tag));
+    }
+
+    [Fact]
     public void Undo_refuses_when_the_task_changed_behind_its_back()
     {
         var task = Tasks.Create(new TaskDraft("Shared"));
